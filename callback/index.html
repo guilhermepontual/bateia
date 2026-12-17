@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Retorno da autorização · Bateia de Achados</title>
+  </head>
+  <body style="font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; line-height: 1.5">
+    <h1 style="font-size: 22px">Retorno da autorização</h1>
+    <p>Copie o valor de <b>code</b> e, se precisar, o de <b>state</b>. Esta página só mostra o que chegou na URL: não envia nada para outro lugar e não guarda nada.</p>
+    <p><b>code</b></p>
+    <pre id="code" style="background: #f3f3f3; padding: 12px; word-break: break-all; white-space: pre-wrap">(nenhum código recebido)</pre>
+    <p><b>state</b></p>
+    <pre id="state" style="background: #f3f3f3; padding: 12px; word-break: break-all; white-space: pre-wrap">(nenhum state recebido)</pre>
+    <p id="erro" style="color: #b00020"></p>
+    <script>
+      // Só lê a URL atual e escreve o texto na tela. Sem rede, sem armazenamento.
+      const p = new URLSearchParams(window.location.search);
+      const code = p.get('code');
+      const state = p.get('state');
+      const erro = p.get('error');
+      if (code) document.getElementById('code').textContent = code;
+      if (state) document.getElementById('state').textContent = state;
+      if (erro) {
+        document.getElementById('erro').textContent =
+          'Erro devolvido pelo TikTok: ' + erro + (p.get('error_description') ? ' — ' + p.get('error_description') : '');
+      }
+    </script>
+  </body>
+</html>
